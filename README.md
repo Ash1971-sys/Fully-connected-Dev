@@ -1,20 +1,37 @@
-# Fully-connected-Dev · AgentOS development guide
+# AgentOS development guide
 
-This repository is a guide to the connected components of [AgentOS](https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected). The application source lives in that repository. Start with the interface, follow a request into the backend and compare how the API and worker are packaged.
+## Overview
 
-## Key technologies
+Follow a request from the [workspace](https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected/tree/main/frontend) to the [workflow engine](https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected/tree/main/backend). This guide points to the connected AgentOS application so you can trace how a task becomes a plan, tool calls and a result.
 
-- [Frontend](https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected/tree/main/frontend) · User interface and task input
-- [Python backend](https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected/tree/main/backend) · Server-side task handling
-- Docker · Separate build files for the [API](https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected/blob/main/Dockerfile.api) and [worker](https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected/blob/main/Dockerfile.worker)
+## Tech stack
 
-## How to run
+Next.js and TypeScript for the workspace, Python and FastAPI for the API, SQLite for local storage, Gemini for planning and MCP for tools.
 
-Clone the application repository and open its [setup instructions](https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected#readme). This guide has no executable of its own.
+## Quick start
 
-```sh
-git clone https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected.git
-cd AgenticOS-Google-DEVPOST-fulyy-connected
+Use Python 3, Node.js, npm and a Bash shell. Clone the application in a new directory.
+
+```bash
+git clone https://github.com/Ash1971-sys/AgenticOS-Google-DEVPOST-fulyy-connected.git agentos
+cd agentos
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+cp .env.example .env
 ```
 
-Review the included environment example before starting the services. Keep local credentials out of version control.
+Set `GEMINI_API_KEY` in the local `.env` file. Keep it out of Git. Start the API with `python main.py`. In a second terminal, from the cloned application root, run
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Preview
+
+Open the [local workspace](http://localhost:3000) with the API running on port 8000. Follow the action timeline from the first planned task to its result.
+
+<!-- Add a screenshot of a sample timeline with private inputs and credentials removed. -->
